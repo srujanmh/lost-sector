@@ -50,6 +50,14 @@ progress{width:100%;height:14px;accent-color:var(--fg)}
 textarea,input[type=text]{font:inherit;color:var(--fg);background:#06210f;border:1px solid var(--line);padding:8px;width:100%;border-radius:3px}
 #notes{list-style:none;padding:0;margin:8px 0;max-height:160px;overflow:auto}
 #notes li{border-bottom:1px dotted var(--line);padding:4px 0;word-break:break-word}
+body.amber{--bg:#140c02;--fg:#ffcf6e;--dim:#c79a3f;--warn:#8dffa8;--line:#6b4d12;background:radial-gradient(ellipse at center,#2a1a05 0%,var(--bg) 70%)}
+body.amber .crt{box-shadow:0 0 40px #3a2606 inset,0 0 24px #3a2606}
+body.amber .path,body.amber #grid button,body.amber input[type=text]{background:#201403}
+body.amber #grid button[data-s=empty]{background:#150d02;color:#8a6a2a}
+#secret{display:none;border:2px dashed var(--fg);padding:12px;margin-top:12px}
+#secret.show{display:block}
+#secret h3{margin:0 0 6px}
+.cursor{cursor:pointer}
 @media (max-width:420px){body{padding:8px}.crt{padding:12px}}
 @media (prefers-reduced-motion:reduce){.crt::after,.cursor{animation:none}.cursor{opacity:1}*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -63,7 +71,7 @@ textarea,input[type=text]{font:inherit;color:var(--fg);background:#06210f;border
   </div>
 
   <p class="dim">LOSTSECTOR OS v3.04 — VOL: WEB: — 1993 (probably)</p>
-  <h1>404<span class="cursor" aria-hidden="true"></span></h1>
+  <h1>404<span class="cursor" id="cur" aria-hidden="true"></span></h1>
   <p><strong id="t-head">PAGE.SYS is missing.</strong></p>
 
   <p id="t-plain">Plain version: this website has no page at the address below. You probably followed an old link or mistyped something. Nothing is broken on your side.</p>
@@ -93,6 +101,11 @@ textarea,input[type=text]{font:inherit;color:var(--fg);background:#06210f;border
     <ul id="notes" aria-label="Notes from lost visitors"></ul>
   </section>
 
+  <section id="secret" aria-live="polite" tabindex="-1">
+    <h3>SECRET.TXT</h3>
+    <p id="secret-p"></p>
+  </section>
+
   <p class="dim" style="margin-top:20px;font-size:.85rem" id="t-foot">The page is lost, but you aren't. Every road here leads home.</p>
 </main>
 
@@ -100,15 +113,21 @@ textarea,input[type=text]{font:inherit;color:var(--fg);background:#06210f;border
 (function(){
 "use strict";
 var T={
- en:{hot:"Signal: HOT.",warm:"Signal: warm.",cold:"Signal: cold.",head:"PAGE.SYS is missing.",plain:"Plain version: this website has no page at the address below. You probably followed an old link or mistyped something. Nothing is broken on your side.",home:"⌂ Go to the home page",back:"← Go back",game:"Drive inspector",gamep:"The drive is still spinning and the missing page is scattered across its sectors. Inspect sectors to find the 4 fragments. (Arrow keys move, Enter inspects.)",found:"Fragments",scans:"Scans",restored:"PAGE.SYS RESTORED",leave:"Leave a note for the next lost visitor (saved only in your browser):",save:"Save note",foot:"The page is lost, but you aren't. Every road here leads home.",guess:"Did you mean ",empty:"Sector empty. Only dust and old cookies.",bad:"BAD SECTOR. Something here remembers a 404 from 1999.",none:"Nothing here. Try a neighbour.",found1:"FRAGMENT RECOVERED: ",already:"Already inspected.",story:"The lost page was never a page. It was the list of every link you meant to save and never did. The drive kept it safe, the way old machines keep things: badly, but with love. You were looking for something. That counts. Now press Go home, and take the best thing you find there."},
- hi:{hot:"संकेत: बहुत गर्म।",warm:"संकेत: गर्म।",cold:"संकेत: ठंडा।",head:"PAGE.SYS नहीं मिला।",plain:"आसान भाषा में: नीचे दिए पते पर इस वेबसाइट में कोई पेज नहीं है। शायद आपने पुराना लिंक खोला या पता गलत लिखा। आपकी तरफ़ कुछ खराब नहीं है।",home:"⌂ होम पेज पर जाएँ",back:"← वापस जाएँ",game:"ड्राइव जाँच",gamep:"ड्राइव अभी चल रही है और खोया पेज उसके सेक्टरों में बिखरा है। 4 टुकड़े खोजने के लिए सेक्टर जाँचें। (तीर कुंजियों से चलें, Enter से जाँचें।)",found:"टुकड़े",scans:"जाँचें",restored:"PAGE.SYS वापस मिल गया",leave:"अगले खोए हुए यात्री के लिए एक नोट छोड़ें (सिर्फ़ आपके ब्राउज़र में रहेगा):",save:"नोट सहेजें",foot:"पेज खो गया है, आप नहीं। यहाँ हर रास्ता घर तक जाता है।",guess:"क्या आपका मतलब था ",empty:"सेक्टर खाली है। बस धूल और पुरानी कुकीज़।",bad:"खराब सेक्टर। यहाँ किसी को 1999 का एक 404 याद है।",none:"यहाँ कुछ नहीं। पड़ोसी सेक्टर आज़माएँ।",found1:"टुकड़ा मिला: ",already:"यह पहले जाँचा जा चुका है।",story:"खोया हुआ पेज असल में कोई पेज नहीं था। वह उन सभी लिंकों की सूची थी जिन्हें आप सहेजना चाहते थे पर सहेज नहीं पाए। ड्राइव ने उसे पुरानी मशीनों की तरह संभाला: बेढंगे ढंग से, पर प्यार से। आप कुछ ढूँढ रहे थे, यही काफ़ी है। अब होम पर जाइए।"},
- kn:{hot:"ಸಂಕೇತ: ಬಹಳ ಬಿಸಿ.",warm:"ಸಂಕೇತ: ಬೆಚ್ಚಗೆ.",cold:"ಸಂಕೇತ: ತಣ್ಣಗೆ.",head:"PAGE.SYS ಕಾಣೆಯಾಗಿದೆ.",plain:"ಸರಳವಾಗಿ: ಕೆಳಗಿನ ವಿಳಾಸದಲ್ಲಿ ಈ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಯಾವುದೇ ಪುಟ ಇಲ್ಲ. ನೀವು ಹಳೆಯ ಲಿಂಕ್ ತೆರೆದಿರಬಹುದು ಅಥವಾ ತಪ್ಪಾಗಿ ಟೈಪ್ ಮಾಡಿರಬಹುದು. ನಿಮ್ಮ ಕಡೆ ಏನೂ ಹಾಳಾಗಿಲ್ಲ.",home:"⌂ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ",back:"← ಹಿಂದೆ ಹೋಗಿ",game:"ಡ್ರೈವ್ ಪರಿಶೀಲನೆ",gamep:"ಡ್ರೈವ್ ಇನ್ನೂ ತಿರುಗುತ್ತಿದೆ ಮತ್ತು ಕಳೆದುಹೋದ ಪುಟ ಅದರ ಸೆಕ್ಟರ್‌ಗಳಲ್ಲಿ ಚದುರಿದೆ. 4 ತುಣುಕುಗಳನ್ನು ಹುಡುಕಲು ಸೆಕ್ಟರ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. (ಬಾಣದ ಕೀಗಳಿಂದ ಚಲಿಸಿ, Enter ಒತ್ತಿ.)",found:"ತುಣುಕುಗಳು",scans:"ಪರಿಶೀಲನೆ",restored:"PAGE.SYS ಮರಳಿ ಸಿಕ್ಕಿತು",leave:"ಮುಂದಿನ ದಾರಿ ತಪ್ಪಿದವರಿಗೆ ಒಂದು ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ (ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ):",save:"ಟಿಪ್ಪಣಿ ಉಳಿಸಿ",foot:"ಪುಟ ಕಳೆದುಹೋಗಿದೆ, ನೀವಲ್ಲ. ಇಲ್ಲಿನ ಎಲ್ಲ ದಾರಿಗಳು ಮನೆಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ.",guess:"ನೀವು ಹುಡುಕಿದ್ದು ",empty:"ಸೆಕ್ಟರ್ ಖಾಲಿ. ಬರೀ ಧೂಳು ಮತ್ತು ಹಳೆಯ ಕುಕೀಗಳು.",bad:"ಕೆಟ್ಟ ಸೆಕ್ಟರ್. ಇಲ್ಲಿ 1999ರ ಒಂದು 404 ನೆನಪಿದೆ.",none:"ಇಲ್ಲಿ ಏನೂ ಇಲ್ಲ. ಪಕ್ಕದದ್ದನ್ನು ನೋಡಿ.",found1:"ತುಣುಕು ಸಿಕ್ಕಿತು: ",already:"ಇದನ್ನು ಈಗಾಗಲೇ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.",story:"ಕಳೆದುಹೋದ ಪುಟ ನಿಜವಾಗಿ ಪುಟವೇ ಆಗಿರಲಿಲ್ಲ. ನೀವು ಉಳಿಸಬೇಕೆಂದುಕೊಂಡು ಉಳಿಸದ ಎಲ್ಲ ಲಿಂಕ್‌ಗಳ ಪಟ್ಟಿ ಅದು. ಹಳೆಯ ಯಂತ್ರಗಳಂತೆ ಡ್ರೈವ್ ಅದನ್ನು ಕಾಪಾಡಿತು. ನೀವು ಏನನ್ನೋ ಹುಡುಕುತ್ತಿದ್ದಿರಿ, ಅಷ್ಟೇ ಸಾಕು. ಈಗ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ."}
+ en:{secret:"Every 404 is somebody else's shortcut that stopped working. Thank you for caring about the broken ones. (1982 mode unlocked. Enter the code again to leave.)",looked:"You came looking for “%s”. The page never existed, but the looking was real.",hot:"Signal: HOT.",warm:"Signal: warm.",cold:"Signal: cold.",head:"PAGE.SYS is missing.",plain:"Plain version: this website has no page at the address below. You probably followed an old link or mistyped something. Nothing is broken on your side.",home:"⌂ Go to the home page",back:"← Go back",game:"Drive inspector",gamep:"The drive is still spinning and the missing page is scattered across its sectors. Inspect sectors to find the 4 fragments. (Arrow keys move, Enter inspects.)",found:"Fragments",scans:"Scans",restored:"PAGE.SYS RESTORED",leave:"Leave a note for the next lost visitor (saved only in your browser):",save:"Save note",foot:"The page is lost, but you aren't. Every road here leads home.",guess:"Did you mean ",empty:"Sector empty. Only dust and old cookies.",bad:"BAD SECTOR. Something here remembers a 404 from 1999.",none:"Nothing here. Try a neighbour.",found1:"FRAGMENT RECOVERED: ",already:"Already inspected.",story:"The lost page was never a page. It was the list of every link you meant to save and never did. The drive kept it safe, the way old machines keep things: badly, but with love. You were looking for something. That counts. Now press Go home, and take the best thing you find there."},
+ hi:{secret:"हर 404 किसी और का शॉर्टकट है जो चलना बंद हो गया। टूटी चीज़ों की परवाह करने के लिए शुक्रिया। (1982 मोड खुल गया। बाहर जाने के लिए कोड फिर दोहराएँ।)",looked:"आप “%s” ढूँढ रहे थे। वह पेज कभी था ही नहीं, पर आपकी खोज सच्ची थी।",hot:"संकेत: बहुत गर्म।",warm:"संकेत: गर्म।",cold:"संकेत: ठंडा।",head:"PAGE.SYS नहीं मिला।",plain:"आसान भाषा में: नीचे दिए पते पर इस वेबसाइट में कोई पेज नहीं है। शायद आपने पुराना लिंक खोला या पता गलत लिखा। आपकी तरफ़ कुछ खराब नहीं है।",home:"⌂ होम पेज पर जाएँ",back:"← वापस जाएँ",game:"ड्राइव जाँच",gamep:"ड्राइव अभी चल रही है और खोया पेज उसके सेक्टरों में बिखरा है। 4 टुकड़े खोजने के लिए सेक्टर जाँचें। (तीर कुंजियों से चलें, Enter से जाँचें।)",found:"टुकड़े",scans:"जाँचें",restored:"PAGE.SYS वापस मिल गया",leave:"अगले खोए हुए यात्री के लिए एक नोट छोड़ें (सिर्फ़ आपके ब्राउज़र में रहेगा):",save:"नोट सहेजें",foot:"पेज खो गया है, आप नहीं। यहाँ हर रास्ता घर तक जाता है।",guess:"क्या आपका मतलब था ",empty:"सेक्टर खाली है। बस धूल और पुरानी कुकीज़।",bad:"खराब सेक्टर। यहाँ किसी को 1999 का एक 404 याद है।",none:"यहाँ कुछ नहीं। पड़ोसी सेक्टर आज़माएँ।",found1:"टुकड़ा मिला: ",already:"यह पहले जाँचा जा चुका है।",story:"खोया हुआ पेज असल में कोई पेज नहीं था। वह उन सभी लिंकों की सूची थी जिन्हें आप सहेजना चाहते थे पर सहेज नहीं पाए। ड्राइव ने उसे पुरानी मशीनों की तरह संभाला: बेढंगे ढंग से, पर प्यार से। आप कुछ ढूँढ रहे थे, यही काफ़ी है। अब होम पर जाइए।"},
+ kn:{secret:"ಪ್ರತಿ 404 ಬೇರೆಯವರ ಒಂದು ಶಾರ್ಟ್‌ಕಟ್ ಕೆಲಸ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿದ್ದು. ಮುರಿದ ವಿಷಯಗಳ ಬಗ್ಗೆ ಕಾಳಜಿ ವಹಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ. (1982 ಮೋಡ್ ತೆರೆಯಿತು. ಹೊರಬರಲು ಕೋಡ್ ಮತ್ತೆ ನಮೂದಿಸಿ.)",looked:"ನೀವು “%s” ಹುಡುಕುತ್ತಿದ್ದಿರಿ. ಆ ಪುಟ ಎಂದಿಗೂ ಇರಲಿಲ್ಲ, ಆದರೆ ಹುಡುಕಾಟ ನಿಜವಾಗಿತ್ತು.",hot:"ಸಂಕೇತ: ಬಹಳ ಬಿಸಿ.",warm:"ಸಂಕೇತ: ಬೆಚ್ಚಗೆ.",cold:"ಸಂಕೇತ: ತಣ್ಣಗೆ.",head:"PAGE.SYS ಕಾಣೆಯಾಗಿದೆ.",plain:"ಸರಳವಾಗಿ: ಕೆಳಗಿನ ವಿಳಾಸದಲ್ಲಿ ಈ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಯಾವುದೇ ಪುಟ ಇಲ್ಲ. ನೀವು ಹಳೆಯ ಲಿಂಕ್ ತೆರೆದಿರಬಹುದು ಅಥವಾ ತಪ್ಪಾಗಿ ಟೈಪ್ ಮಾಡಿರಬಹುದು. ನಿಮ್ಮ ಕಡೆ ಏನೂ ಹಾಳಾಗಿಲ್ಲ.",home:"⌂ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ",back:"← ಹಿಂದೆ ಹೋಗಿ",game:"ಡ್ರೈವ್ ಪರಿಶೀಲನೆ",gamep:"ಡ್ರೈವ್ ಇನ್ನೂ ತಿರುಗುತ್ತಿದೆ ಮತ್ತು ಕಳೆದುಹೋದ ಪುಟ ಅದರ ಸೆಕ್ಟರ್‌ಗಳಲ್ಲಿ ಚದುರಿದೆ. 4 ತುಣುಕುಗಳನ್ನು ಹುಡುಕಲು ಸೆಕ್ಟರ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. (ಬಾಣದ ಕೀಗಳಿಂದ ಚಲಿಸಿ, Enter ಒತ್ತಿ.)",found:"ತುಣುಕುಗಳು",scans:"ಪರಿಶೀಲನೆ",restored:"PAGE.SYS ಮರಳಿ ಸಿಕ್ಕಿತು",leave:"ಮುಂದಿನ ದಾರಿ ತಪ್ಪಿದವರಿಗೆ ಒಂದು ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ (ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ):",save:"ಟಿಪ್ಪಣಿ ಉಳಿಸಿ",foot:"ಪುಟ ಕಳೆದುಹೋಗಿದೆ, ನೀವಲ್ಲ. ಇಲ್ಲಿನ ಎಲ್ಲ ದಾರಿಗಳು ಮನೆಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ.",guess:"ನೀವು ಹುಡುಕಿದ್ದು ",empty:"ಸೆಕ್ಟರ್ ಖಾಲಿ. ಬರೀ ಧೂಳು ಮತ್ತು ಹಳೆಯ ಕುಕೀಗಳು.",bad:"ಕೆಟ್ಟ ಸೆಕ್ಟರ್. ಇಲ್ಲಿ 1999ರ ಒಂದು 404 ನೆನಪಿದೆ.",none:"ಇಲ್ಲಿ ಏನೂ ಇಲ್ಲ. ಪಕ್ಕದದ್ದನ್ನು ನೋಡಿ.",found1:"ತುಣುಕು ಸಿಕ್ಕಿತು: ",already:"ಇದನ್ನು ಈಗಾಗಲೇ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.",story:"ಕಳೆದುಹೋದ ಪುಟ ನಿಜವಾಗಿ ಪುಟವೇ ಆಗಿರಲಿಲ್ಲ. ನೀವು ಉಳಿಸಬೇಕೆಂದುಕೊಂಡು ಉಳಿಸದ ಎಲ್ಲ ಲಿಂಕ್‌ಗಳ ಪಟ್ಟಿ ಅದು. ಹಳೆಯ ಯಂತ್ರಗಳಂತೆ ಡ್ರೈವ್ ಅದನ್ನು ಕಾಪಾಡಿತು. ನೀವು ಏನನ್ನೋ ಹುಡುಕುತ್ತಿದ್ದಿರಿ, ಅಷ್ಟೇ ಸಾಕು. ಈಗ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ."}
 };
 var FRAG_NAMES=["BOOKMARK.001 — the recipe you saved but never cooked","BOOKMARK.002 — the article you'd 'read tonight'","BOOKMARK.003 — a song someone sent you in 2019","BOOKMARK.004 — the tab you left open for a reason"];
+// words from the missing URL become the lost bookmarks
+var words=[];
+try{decodeURIComponent(location.pathname).toLowerCase().split(/[^\p{L}\p{N}\p{M}]+/u).forEach(function(w){if(w.length>=2&&w.length<=24&&words.indexOf(w)<0)words.push(w)})}catch(e){}
+words=words.slice(0,4);
+var FRAG_TPL=["the tab about “@” you left open for a reason","a half-finished thought about “@”","the article on “@” you'd 'read tonight'","a song someone sent you while you were looking for “@”"];
+if(words.length){FRAG_NAMES=FRAG_TPL.map(function(t,i){return "BOOKMARK.00"+(i+1)+" — "+t.replace("@",words[i%words.length])})}
 var lang="en";
 try{lang=localStorage.getItem("ls_lang")||(/^hi/.test(navigator.language)?"hi":/^kn/.test(navigator.language)?"kn":"en")}catch(e){}
 var $=function(i){return document.getElementById(i)};
-var path=location.pathname+location.search;
+var path=location.pathname+location.search;try{path=decodeURIComponent(path)}catch(e){}
 $("path").textContent=path.length>120?path.slice(0,117)+"…":path;
 
 // seeded layout: every missing URL gets its own broken disk
@@ -150,8 +169,9 @@ function heat(i){
   for(var j=0;j<N;j++){if(kind[j]==="frag"&&!done[j]){var d=Math.max(Math.abs((j>>3)-r),Math.abs((j&7)-c));if(d<best)best=d}}
   var H=T[lang];return best<=1?H.hot:best<=2?H.warm:H.cold;
 }
+function storyText(){var t=T[lang];return t.story+(words.length?" "+t.looked.replace("%s",words.join(" ")):"")}
 function restore(){
-  var r=$("restored");r.classList.add("show");$("story").textContent=T[lang].story;
+  var r=$("restored");r.classList.add("show");$("story").textContent=storyText();
   setTimeout(function(){r.focus({preventScroll:false})},50);
   loadNotes();
 }
@@ -198,6 +218,19 @@ $("save").addEventListener("click",function(){
   $("note").value="";loadNotes();
 });
 
+// secret: Konami code, or click the blinking cursor 3 times
+var KON=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"],kpos=0,curClicks=0;
+function secret(){
+  var on=document.body.classList.toggle("amber");var s=$("secret");
+  s.classList.toggle("show",on);
+  if(on){$("secret-p").textContent=T[lang].secret;say("SECRET.TXT unlocked");try{s.focus({preventScroll:false})}catch(e){}}
+}
+document.addEventListener("keydown",function(e){
+  var k=e.key.length===1?e.key.toLowerCase():e.key;
+  if(k===KON[kpos]){kpos++;if(kpos===KON.length){kpos=0;secret()}}else{kpos=(k===KON[0])?1:0}
+});
+$("cur").addEventListener("click",function(){curClicks++;if(curClicks>=3){curClicks=0;secret()}});
+
 // translations
 function apply(l){
   lang=l;var t=T[l];document.documentElement.lang=l;
@@ -207,7 +240,8 @@ function apply(l){
   $("t-found").textContent=t.found;$("t-scans").textContent=t.scans;
   $("t-restored").textContent=t.restored;$("t-leave").textContent=t.leave;$("save").textContent=t.save;$("t-foot").textContent=t.foot;
   if($("t-guess"))$("t-guess").textContent=t.guess;
-  if(found===4)$("story").textContent=t.story;
+  if(found===4)$("story").textContent=storyText();
+  if($("secret").classList.contains("show"))$("secret-p").textContent=t.secret;
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});
   try{localStorage.setItem("ls_lang",l)}catch(e){}
 }
