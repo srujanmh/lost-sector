@@ -33,27 +33,27 @@ p{margin:.5em 0}
 .lang button[aria-pressed=false]{background:transparent;color:var(--fg)}
 #grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0;max-width:420px}
 #grid button{min-height:0;aspect-ratio:1;padding:0;justify-content:center;font-size:.75rem;background:#06210f;color:var(--dim);border:1px solid var(--line);border-radius:3px}
-#grid button[data-s=empty]{color:#2d7a47;background:#04140b}
+#grid button[data-s=empty]{color:#3f9a58;background:#04140b;border-style:dashed}
 #grid button[data-s=bad]{background:#3a0f0f;color:var(--bad);border-color:var(--bad)}
 #grid button[data-s=frag]{background:var(--warn);color:#201800;border-color:var(--warn)}
 #grid button[data-s=frag]::before{content:"◆"}
 #log{min-height:3.2em;border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
 #frags{list-style:none;padding:0;margin:8px 0}
 #frags li{padding:3px 0}
-#frags li.locked{color:#2d7a47}
 #restored{display:none;border:2px solid var(--warn);padding:12px;margin-top:12px;background:#1b1500}
 #restored.show{display:block}
 #restored h3{margin:0 0 6px;color:var(--warn)}
 .stat{font-size:.9rem}
 progress{width:100%;height:14px;accent-color:var(--fg)}
 .sr{position:absolute;left:-9999px}
+::placeholder{color:var(--dim);opacity:1}
 textarea,input[type=text]{font:inherit;color:var(--fg);background:#06210f;border:1px solid var(--line);padding:8px;width:100%;border-radius:3px}
 #notes{list-style:none;padding:0;margin:8px 0;max-height:160px;overflow:auto}
 #notes li{border-bottom:1px dotted var(--line);padding:4px 0;word-break:break-word}
 body.amber{--bg:#140c02;--fg:#ffcf6e;--dim:#c79a3f;--warn:#8dffa8;--line:#6b4d12;background:radial-gradient(ellipse at center,#2a1a05 0%,var(--bg) 70%)}
 body.amber .crt{box-shadow:0 0 40px #3a2606 inset,0 0 24px #3a2606}
 body.amber .path,body.amber #grid button,body.amber input[type=text]{background:#201403}
-body.amber #grid button[data-s=empty]{background:#150d02;color:#8a6a2a}
+body.amber #grid button[data-s=empty]{background:#150d02;color:#a98532}
 #secret{display:none;border:2px dashed var(--fg);padding:12px;margin-top:12px}
 #secret.show{display:block}
 #secret h3{margin:0 0 6px}
@@ -87,7 +87,7 @@ body.amber #grid button[data-s=empty]{background:#150d02;color:#8a6a2a}
   <p id="t-game-p">The drive is still spinning and the missing page is scattered across its sectors. Inspect sectors to find the 4 fragments. (Arrow keys move, Enter inspects.)</p>
   <progress id="prog" max="4" value="0" aria-label="Fragments recovered"></progress>
   <p class="stat" aria-live="polite"><span id="t-found">Fragments</span>: <span id="count">0</span>/4 · <span id="t-scans">Scans</span>: <span id="scans">0</span></p>
-  <div id="grid" role="grid" aria-label="Disk sectors"></div>
+  <div id="grid" role="group" aria-label="Disk sectors (arrow keys move, Enter inspects)"></div>
   <div id="log" role="status" aria-live="polite">&gt; waiting for you to inspect a sector…</div>
   <ul id="frags" aria-label="Recovered fragments"></ul>
 
@@ -141,7 +141,7 @@ placed=0;while(placed<9){var q=Math.floor(rnd()*N);if(kind[q]==="empty"){kind[q]
 var fragIdx=0,done=[],found=0,scans=0;
 var grid=$("grid"),cells=[];
 for(var c=0;c<N;c++){
-  var b=document.createElement("button");b.type="button";b.setAttribute("role","gridcell");
+  var b=document.createElement("button");b.type="button";
   b.textContent=(c<16?"0":"")+c.toString(16).toUpperCase();
   b.setAttribute("aria-label","Sector "+c+", not inspected");
   b.tabIndex=c===0?0:-1;b.dataset.i=c;grid.appendChild(b);cells.push(b);
