@@ -23,10 +23,12 @@ Real pages: `/` and `/index.html` only.
 ## Features
 - Plain-language explanation, visible **Home** and **Back** links; Back falls back to Home in a fresh tab.
 - Guesses the intended URL (e.g. `/home` → `/`).
-- Drive inspector game with warm/cold hints; layout seeded from the missing URL.
+- The page reads the broken URL: its words become the lost bookmarks and appear in the closing message, and the URL also seeds the layout of the broken disk, so every missing address gets its own puzzle and its own story.
+- Drive inspector game with warm/cold hints.
+- A hidden secret for curious visitors (a side quest; no spoilers here).
 - EN / हिंदी / ಕನ್ನಡ.
 - Guestbook for future lost visitors (stored only in the visitor's browser).
-- Accessibility: checked at 360px, full keyboard play (arrow keys + Enter), `prefers-reduced-motion` removes flicker and blinking, high-contrast green/amber on near-black. No sound, so nothing plays unprompted.
+- Accessibility: checked at 360px, full keyboard play (arrow keys + Enter), `prefers-reduced-motion` removes flicker and blinking, and no sound plays unprompted. An axe-core audit (WCAG 2.0/2.1 A and AA plus best-practice rules) reports 0 violations in both colour modes, and the key text/background pairs measure 4.5:1 or better. Not yet tested on real devices or with screen readers.
 
 ## Disclosure and credits
 See [DISCLOSURE.md](DISCLOSURE.md). Story: [STORY.md](STORY.md).
