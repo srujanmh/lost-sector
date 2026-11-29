@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · PAGE.SYS is missing · LOST SECTOR</title>
+<meta name="description" content="The page you wanted isn't here. A dying 1993 disk drive is looking for it.">
+<style>
+:root{--bg:#04100a;--fg:#8dffa8;--dim:#4fae6a;--warn:#ffd166;--bad:#ff6b6b;--line:#1d5a30}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at center,#0a2415 0%,var(--bg) 70%);color:var(--fg);font:16px/1.55 "Courier New",ui-monospace,Menlo,Consolas,monospace;padding:16px}
+a{color:var(--warn)}
+.crt{position:relative;max-width:760px;margin:0 auto;border:2px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 0 40px #0b3a1c inset,0 0 24px #0b3a1c}
+.crt::after{content:"";pointer-events:none;position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);animation:flick 6s steps(2) infinite}
+@keyframes flick{50%{opacity:.75}}
+h1{font-size:clamp(28px,8vw,54px);line-height:1;margin:.2em 0;letter-spacing:.04em;text-shadow:0 0 10px var(--fg)}
+h2{font-size:1rem;margin:1.4em 0 .4em;color:var(--warn);text-transform:uppercase;letter-spacing:.12em}
+p{margin:.5em 0}
+.dim{color:var(--dim)}
+.path{background:#06210f;border:1px dashed var(--line);padding:2px 8px;word-break:break-all;color:var(--warn)}
+.cursor{display:inline-block;width:.6em;height:1em;background:var(--fg);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn,button{font:inherit;color:var(--bg);background:var(--fg);border:2px solid var(--fg);padding:8px 14px;cursor:pointer;text-decoration:none;border-radius:4px;min-height:44px;display:inline-flex;align-items:center}
+.btn.alt,button.alt{background:transparent;color:var(--fg)}
+.btn:hover,button:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.lang{display:flex;gap:6px;justify-content:flex-end}
+.lang button{min-height:36px;padding:2px 10px}
+.lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.lang button[aria-pressed=false]{background:transparent;color:var(--fg)}
+#grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0;max-width:420px}
+#grid button{min-height:0;aspect-ratio:1;padding:0;justify-content:center;font-size:.75rem;background:#06210f;color:var(--dim);border:1px solid var(--line);border-radius:3px}
+#grid button[data-s=empty]{color:#2d7a47;background:#04140b}
+#grid button[data-s=bad]{background:#3a0f0f;color:var(--bad);border-color:var(--bad)}
+#grid button[data-s=frag]{background:var(--warn);color:#201800;border-color:var(--warn)}
+#grid button[data-s=frag]::before{content:"◆"}
+#log{min-height:3.2em;border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+#frags{list-style:none;padding:0;margin:8px 0}
+#frags li{padding:3px 0}
+#frags li.locked{color:#2d7a47}
+#restored{display:none;border:2px solid var(--warn);padding:12px;margin-top:12px;background:#1b1500}
+#restored.show{display:block}
+#restored h3{margin:0 0 6px;color:var(--warn)}
+.stat{font-size:.9rem}
+progress{width:100%;height:14px;accent-color:var(--fg)}
+.sr{position:absolute;left:-9999px}
+textarea,input[type=text]{font:inherit;color:var(--fg);background:#06210f;border:1px solid var(--line);padding:8px;width:100%;border-radius:3px}
+#notes{list-style:none;padding:0;margin:8px 0;max-height:160px;overflow:auto}
+#notes li{border-bottom:1px dotted var(--line);padding:4px 0;word-break:break-word}
+@media (max-width:420px){body{padding:8px}.crt{padding:12px}}
+@media (prefers-reduced-motion:reduce){.crt::after,.cursor{animation:none}.cursor{opacity:1}*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="crt" id="main">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
+    <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್</button>
+  </div>
+
+  <p class="dim">LOSTSECTOR OS v3.04 — VOL: WEB: — 1993 (probably)</p>
+  <h1>404<span class="cursor" aria-hidden="true"></span></h1>
+  <p><strong id="t-head">PAGE.SYS is missing.</strong></p>
+
+  <p id="t-plain">Plain version: this website has no page at the address below. You probably followed an old link or mistyped something. Nothing is broken on your side.</p>
+  <p>ADDRESS: <span class="path" id="path">/</span></p>
+  <p id="guess" hidden></p>
+
+  <div class="btns">
+    <a class="btn" href="/" id="home">⌂ Go to the home page</a>
+    <button class="btn alt" type="button" id="back">← Go back</button>
+  </div>
+
+  <h2 id="t-game">Drive inspector</h2>
+  <p id="t-game-p">The drive is still spinning and the missing page is scattered across its sectors. Inspect sectors to find the 4 fragments. (Arrow keys move, Enter inspects.)</p>
+  <progress id="prog" max="4" value="0" aria-label="Fragments recovered"></progress>
+  <p class="stat" aria-live="polite"><span id="t-found">Fragments</span>: <span id="count">0</span>/4 · <span id="t-scans">Scans</span>: <span id="scans">0</span></p>
+  <div id="grid" role="grid" aria-label="Disk sectors"></div>
+  <div id="log" role="status" aria-live="polite">&gt; waiting for you to inspect a sector…</div>
+  <ul id="frags" aria-label="Recovered fragments"></ul>
+
+  <section id="restored" aria-live="polite" tabindex="-1">
+    <h3 id="t-restored">PAGE.SYS RESTORED</h3>
+    <p id="story"></p>
+    <p class="dim" id="t-leave">Leave a note for the next lost visitor (saved only in your browser):</p>
+    <label class="sr" for="note">Note</label>
+    <input type="text" id="note" maxlength="80" autocomplete="off" placeholder="I was looking for…">
+    <div class="btns"><button type="button" id="save">Save note</button></div>
+    <ul id="notes" aria-label="Notes from lost visitors"></ul>
+  </section>
+
+  <p class="dim" style="margin-top:20px;font-size:.85rem" id="t-foot">The page is lost, but you aren't. Every road here leads home.</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var T={
+ en:{hot:"Signal: HOT.",warm:"Signal: warm.",cold:"Signal: cold.",head:"PAGE.SYS is missing.",plain:"Plain version: this website has no page at the address below. You probably followed an old link or mistyped something. Nothing is broken on your side.",home:"⌂ Go to the home page",back:"← Go back",game:"Drive inspector",gamep:"The drive is still spinning and the missing page is scattered across its sectors. Inspect sectors to find the 4 fragments. (Arrow keys move, Enter inspects.)",found:"Fragments",scans:"Scans",restored:"PAGE.SYS RESTORED",leave:"Leave a note for the next lost visitor (saved only in your browser):",save:"Save note",foot:"The page is lost, but you aren't. Every road here leads home.",guess:"Did you mean ",empty:"Sector empty. Only dust and old cookies.",bad:"BAD SECTOR. Something here remembers a 404 from 1999.",none:"Nothing here. Try a neighbour.",found1:"FRAGMENT RECOVERED: ",already:"Already inspected.",story:"The lost page was never a page. It was the list of every link you meant to save and never did. The drive kept it safe, the way old machines keep things: badly, but with love. You were looking for something. That counts. Now press Go home, and take the best thing you find there."},
+ hi:{hot:"संकेत: बहुत गर्म।",warm:"संकेत: गर्म।",cold:"संकेत: ठंडा।",head:"PAGE.SYS नहीं मिला।",plain:"आसान भाषा में: नीचे दिए पते पर इस वेबसाइट में कोई पेज नहीं है। शायद आपने पुराना लिंक खोला या पता गलत लिखा। आपकी तरफ़ कुछ खराब नहीं है।",home:"⌂ होम पेज पर जाएँ",back:"← वापस जाएँ",game:"ड्राइव जाँच",gamep:"ड्राइव अभी चल रही है और खोया पेज उसके सेक्टरों में बिखरा है। 4 टुकड़े खोजने के लिए सेक्टर जाँचें। (तीर कुंजियों से चलें, Enter से जाँचें।)",found:"टुकड़े",scans:"जाँचें",restored:"PAGE.SYS वापस मिल गया",leave:"अगले खोए हुए यात्री के लिए एक नोट छोड़ें (सिर्फ़ आपके ब्राउज़र में रहेगा):",save:"नोट सहेजें",foot:"पेज खो गया है, आप नहीं। यहाँ हर रास्ता घर तक जाता है।",guess:"क्या आपका मतलब था ",empty:"सेक्टर खाली है। बस धूल और पुरानी कुकीज़।",bad:"खराब सेक्टर। यहाँ किसी को 1999 का एक 404 याद है।",none:"यहाँ कुछ नहीं। पड़ोसी सेक्टर आज़माएँ।",found1:"टुकड़ा मिला: ",already:"यह पहले जाँचा जा चुका है।",story:"खोया हुआ पेज असल में कोई पेज नहीं था। वह उन सभी लिंकों की सूची थी जिन्हें आप सहेजना चाहते थे पर सहेज नहीं पाए। ड्राइव ने उसे पुरानी मशीनों की तरह संभाला: बेढंगे ढंग से, पर प्यार से। आप कुछ ढूँढ रहे थे, यही काफ़ी है। अब होम पर जाइए।"},
+ kn:{hot:"ಸಂಕೇತ: ಬಹಳ ಬಿಸಿ.",warm:"ಸಂಕೇತ: ಬೆಚ್ಚಗೆ.",cold:"ಸಂಕೇತ: ತಣ್ಣಗೆ.",head:"PAGE.SYS ಕಾಣೆಯಾಗಿದೆ.",plain:"ಸರಳವಾಗಿ: ಕೆಳಗಿನ ವಿಳಾಸದಲ್ಲಿ ಈ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಯಾವುದೇ ಪುಟ ಇಲ್ಲ. ನೀವು ಹಳೆಯ ಲಿಂಕ್ ತೆರೆದಿರಬಹುದು ಅಥವಾ ತಪ್ಪಾಗಿ ಟೈಪ್ ಮಾಡಿರಬಹುದು. ನಿಮ್ಮ ಕಡೆ ಏನೂ ಹಾಳಾಗಿಲ್ಲ.",home:"⌂ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ",back:"← ಹಿಂದೆ ಹೋಗಿ",game:"ಡ್ರೈವ್ ಪರಿಶೀಲನೆ",gamep:"ಡ್ರೈವ್ ಇನ್ನೂ ತಿರುಗುತ್ತಿದೆ ಮತ್ತು ಕಳೆದುಹೋದ ಪುಟ ಅದರ ಸೆಕ್ಟರ್‌ಗಳಲ್ಲಿ ಚದುರಿದೆ. 4 ತುಣುಕುಗಳನ್ನು ಹುಡುಕಲು ಸೆಕ್ಟರ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. (ಬಾಣದ ಕೀಗಳಿಂದ ಚಲಿಸಿ, Enter ಒತ್ತಿ.)",found:"ತುಣುಕುಗಳು",scans:"ಪರಿಶೀಲನೆ",restored:"PAGE.SYS ಮರಳಿ ಸಿಕ್ಕಿತು",leave:"ಮುಂದಿನ ದಾರಿ ತಪ್ಪಿದವರಿಗೆ ಒಂದು ಟಿಪ್ಪಣಿ ಬರೆಯಿರಿ (ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ):",save:"ಟಿಪ್ಪಣಿ ಉಳಿಸಿ",foot:"ಪುಟ ಕಳೆದುಹೋಗಿದೆ, ನೀವಲ್ಲ. ಇಲ್ಲಿನ ಎಲ್ಲ ದಾರಿಗಳು ಮನೆಗೆ ಕರೆದೊಯ್ಯುತ್ತವೆ.",guess:"ನೀವು ಹುಡುಕಿದ್ದು ",empty:"ಸೆಕ್ಟರ್ ಖಾಲಿ. ಬರೀ ಧೂಳು ಮತ್ತು ಹಳೆಯ ಕುಕೀಗಳು.",bad:"ಕೆಟ್ಟ ಸೆಕ್ಟರ್. ಇಲ್ಲಿ 1999ರ ಒಂದು 404 ನೆನಪಿದೆ.",none:"ಇಲ್ಲಿ ಏನೂ ಇಲ್ಲ. ಪಕ್ಕದದ್ದನ್ನು ನೋಡಿ.",found1:"ತುಣುಕು ಸಿಕ್ಕಿತು: ",already:"ಇದನ್ನು ಈಗಾಗಲೇ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.",story:"ಕಳೆದುಹೋದ ಪುಟ ನಿಜವಾಗಿ ಪುಟವೇ ಆಗಿರಲಿಲ್ಲ. ನೀವು ಉಳಿಸಬೇಕೆಂದುಕೊಂಡು ಉಳಿಸದ ಎಲ್ಲ ಲಿಂಕ್‌ಗಳ ಪಟ್ಟಿ ಅದು. ಹಳೆಯ ಯಂತ್ರಗಳಂತೆ ಡ್ರೈವ್ ಅದನ್ನು ಕಾಪಾಡಿತು. ನೀವು ಏನನ್ನೋ ಹುಡುಕುತ್ತಿದ್ದಿರಿ, ಅಷ್ಟೇ ಸಾಕು. ಈಗ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ."}
+};
+var FRAG_NAMES=["BOOKMARK.001 — the recipe you saved but never cooked","BOOKMARK.002 — the article you'd 'read tonight'","BOOKMARK.003 — a song someone sent you in 2019","BOOKMARK.004 — the tab you left open for a reason"];
+var lang="en";
+try{lang=localStorage.getItem("ls_lang")||(/^hi/.test(navigator.language)?"hi":/^kn/.test(navigator.language)?"kn":"en")}catch(e){}
+var $=function(i){return document.getElementById(i)};
+var path=location.pathname+location.search;
+$("path").textContent=path.length>120?path.slice(0,117)+"…":path;
+
+// seeded layout: every missing URL gets its own broken disk
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+var seed=hash(location.pathname||"/");
+function rnd(){seed^=seed<<13;seed>>>=0;seed^=seed>>>17;seed^=seed<<5;seed>>>=0;return seed/4294967296}
+var N=64,kind=[];
+for(var i=0;i<N;i++)kind.push("empty");
+var placed=0;while(placed<4){var p=Math.floor(rnd()*N);if(kind[p]==="empty"){kind[p]="frag";placed++}}
+placed=0;while(placed<9){var q=Math.floor(rnd()*N);if(kind[q]==="empty"){kind[q]="bad";placed++}}
+var fragIdx=0,done=[],found=0,scans=0;
+var grid=$("grid"),cells=[];
+for(var c=0;c<N;c++){
+  var b=document.createElement("button");b.type="button";b.setAttribute("role","gridcell");
+  b.textContent=(c<16?"0":"")+c.toString(16).toUpperCase();
+  b.setAttribute("aria-label","Sector "+c+", not inspected");
+  b.tabIndex=c===0?0:-1;b.dataset.i=c;grid.appendChild(b);cells.push(b);
+}
+function say(t){$("log").textContent="> "+t}
+function inspect(i){
+  var b=cells[i];
+  if(done[i]){say(T[lang].already);return}
+  done[i]=true;scans++;$("scans").textContent=scans;
+  var k=kind[i];b.dataset.s=k;
+  if(k==="frag"){
+    var name=FRAG_NAMES[fragIdx++];found++;
+    b.setAttribute("aria-label","Sector "+i+", fragment recovered");
+    $("count").textContent=found;$("prog").value=found;
+    var li=document.createElement("li");li.textContent="◆ "+name;$("frags").appendChild(li);
+    say(T[lang].found1+name);
+    if(found===4)restore();
+  }else if(k==="bad"){b.setAttribute("aria-label","Sector "+i+", bad sector");say(T[lang].bad)}
+  else{b.setAttribute("aria-label","Sector "+i+", empty");say(T[lang].empty)}
+  if(k!=="frag")say($("log").textContent.slice(2)+" "+heat(i));
+}
+// warm/cold hint: distance to the nearest fragment not yet recovered
+function heat(i){
+  var best=99,r=i>>3,c=i&7;
+  for(var j=0;j<N;j++){if(kind[j]==="frag"&&!done[j]){var d=Math.max(Math.abs((j>>3)-r),Math.abs((j&7)-c));if(d<best)best=d}}
+  var H=T[lang];return best<=1?H.hot:best<=2?H.warm:H.cold;
+}
+function restore(){
+  var r=$("restored");r.classList.add("show");$("story").textContent=T[lang].story;
+  setTimeout(function(){r.focus({preventScroll:false})},50);
+  loadNotes();
+}
+grid.addEventListener("click",function(e){var t=e.target.closest("button");if(t)inspect(+t.dataset.i)});
+grid.addEventListener("keydown",function(e){
+  var t=e.target.closest("button");if(!t)return;var i=+t.dataset.i,n=i;
+  if(e.key==="ArrowRight")n=Math.min(N-1,i+1);else if(e.key==="ArrowLeft")n=Math.max(0,i-1);
+  else if(e.key==="ArrowDown")n=Math.min(N-1,i+8);else if(e.key==="ArrowUp")n=Math.max(0,i-8);
+  else return;
+  e.preventDefault();t.tabIndex=-1;cells[n].tabIndex=0;cells[n].focus();
+});
+
+// navigation: works in a fresh tab with no history
+$("back").addEventListener("click",function(){
+  if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();
+  else location.href="/";
+});
+
+// guess the intended URL
+var routes=["/","/index.html"];
+function lev(a,b){var m=[],i,j;for(i=0;i<=a.length;i++)m[i]=[i];for(j=0;j<=b.length;j++)m[0][j]=j;
+ for(i=1;i<=a.length;i++)for(j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+(function(){
+  var p=location.pathname.toLowerCase().replace(/\/+$/,"");
+  var best=null,bd=99;routes.forEach(function(r){var d=lev(p,r);if(d<bd){bd=d;best=r}});
+  var g=$("guess");
+  if(p==="/home"||p==="/index"||p==="/main"||bd<=3){
+    g.hidden=false;g.dataset.to=best||"/";
+    g.innerHTML="";var s=document.createElement("span");s.id="t-guess";g.appendChild(s);
+    var a=document.createElement("a");a.href=g.dataset.to;a.textContent=g.dataset.to;g.appendChild(a);g.appendChild(document.createTextNode("?"));
+  }
+})();
+
+// notes (local only)
+function loadNotes(){
+  var ul=$("notes");ul.innerHTML="";var arr=[];
+  try{arr=JSON.parse(localStorage.getItem("ls_notes")||"[]")}catch(e){}
+  if(!arr.length)arr=["someone before you was looking for /pricing-final-v2"];
+  arr.slice(-8).forEach(function(t){var li=document.createElement("li");li.textContent="› "+t;ul.appendChild(li)});
+}
+$("save").addEventListener("click",function(){
+  var v=$("note").value.trim().slice(0,80);if(!v)return;
+  try{var a=JSON.parse(localStorage.getItem("ls_notes")||"[]");a.push(v);localStorage.setItem("ls_notes",JSON.stringify(a.slice(-20)))}catch(e){}
+  $("note").value="";loadNotes();
+});
+
+// translations
+function apply(l){
+  lang=l;var t=T[l];document.documentElement.lang=l;
+  $("t-head").textContent=t.head;$("t-plain").textContent=t.plain;
+  $("home").textContent=t.home;$("back").textContent=t.back;
+  $("t-game").textContent=t.game;$("t-game-p").textContent=t.gamep;
+  $("t-found").textContent=t.found;$("t-scans").textContent=t.scans;
+  $("t-restored").textContent=t.restored;$("t-leave").textContent=t.leave;$("save").textContent=t.save;$("t-foot").textContent=t.foot;
+  if($("t-guess"))$("t-guess").textContent=t.guess;
+  if(found===4)$("story").textContent=t.story;
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});
+  try{localStorage.setItem("ls_lang",l)}catch(e){}
+}
+document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)apply(b.dataset.lang)});
+apply(lang);
+})();
+</script>
+</body>
+</html>
