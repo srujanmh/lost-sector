@@ -28,9 +28,9 @@ p{margin:.5em 0}
 .btn:hover,button:hover{filter:brightness(1.15)}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 .lang{display:flex;gap:6px;justify-content:flex-end}
-.lang button{min-height:36px;padding:2px 10px}
-.lang button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-.lang button[aria-pressed=false]{background:transparent;color:var(--fg)}
+.lang select{font:inherit;color:var(--fg);background:#06210f;border:2px solid var(--fg);border-radius:4px;padding:6px 10px;min-height:44px;cursor:pointer}
+.lang select option{background:#06210f;color:var(--fg)}
+body.amber .lang select,body.amber .lang select option{background:#201403}
 #grid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0;max-width:420px}
 #grid button{min-height:0;aspect-ratio:1;padding:0;justify-content:center;font-size:.75rem;background:#06210f;color:var(--dim);border:1px solid var(--line);border-radius:3px}
 #grid button[data-s=empty]{color:#3f9a58;background:#04140b;border-style:dashed}
@@ -64,10 +64,13 @@ body.amber #grid button[data-s=empty]{background:#150d02;color:#a98532}
 </head>
 <body>
 <main class="crt" id="main">
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-    <button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button>
-    <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್</button>
+  <div class="lang">
+    <label for="langsel" class="sr">Language / भाषा / ಭಾಷೆ</label>
+    <select id="langsel">
+      <option value="en" lang="en">English</option>
+      <option value="hi" lang="hi">हिन्दी</option>
+      <option value="kn" lang="kn">ಕನ್ನಡ</option>
+    </select>
   </div>
 
   <p class="dim">LOSTSECTOR OS v3.04 — VOL: WEB: — 1993 (probably)</p>
@@ -242,10 +245,10 @@ function apply(l){
   if($("t-guess"))$("t-guess").textContent=t.guess;
   if(found===4)$("story").textContent=storyText();
   if($("secret").classList.contains("show"))$("secret-p").textContent=t.secret;
-  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.lang===l))});
+  $("langsel").value=l;
   try{localStorage.setItem("ls_lang",l)}catch(e){}
 }
-document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)apply(b.dataset.lang)});
+$("langsel").addEventListener("change",function(e){apply(e.target.value)});
 apply(lang);
 })();
 </script>
