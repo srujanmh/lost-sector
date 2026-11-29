@@ -30,3 +30,6 @@ Real pages: `/` and `/index.html` only.
 
 ## Disclosure and credits
 See [DISCLOSURE.md](DISCLOSURE.md). Story: [STORY.md](STORY.md).
+
+## Deployment
+Deployed as a static site on Vercel from this repo (root 404.html gives the real 404 status).
